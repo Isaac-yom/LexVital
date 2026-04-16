@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr" x-data>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexVital — Emmanuel Agnandote | Droit & Analyse Juridique</title>
+  <meta name="description" content="LexVital — Analyses juridiques, articles de droit et réflexions légales par Emmanuel Agnandote, étudiant en droit." />
+
+  <link rel="icon" type="image/jpeg" href="image/logo.jpeg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Figtree:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Alpine.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <link rel="stylesheet" href="main.css" />
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="image/logo.jpeg" alt="LexVital" class="logo-img" />
+        <span class="logo-text">LexVital</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">Accueil</a></li>
+        <li><a href="articles.html" class="nav-link">Articles</a></li>
+        <li><a href="about.html" class="nav-link">À propos</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html" class="mob-link">Accueil</a>
+      <a href="articles.html" class="mob-link">Articles</a>
+      <a href="about.html" class="mob-link">À propos</a>
+      <a href="contact.html" class="mob-link">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-pattern"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Analyses juridiques · Droit contemporain
+      </div>
+      <h1 class="hero-title">
+        Le droit,<br />
+        <em>pensé autrement.</em>
+      </h1>
+      <p class="hero-desc">
+        Décryptages, analyses et réflexions sur le droit africain et international, 
+        par Emmanuel Agnandote — étudiant en droit, passionné de justice et de rigueur intellectuelle.
+      </p>
+      <div class="hero-ctas">
+        <a href="articles.html" class="btn-primary">Lire les articles</a>
+        <a href="about.html" class="btn-ghost">Découvrir l'auteur <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-frame">
+        <img src="image/photo.jpeg" alt="Emmanuel Agnandote" class="hero-photo" />
+        <div class="hero-photo-deco"></div>
+      </div>
+      <div class="hero-card floating">
+        <div class="hcard-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+        <div class="hcard-text">
+          <strong>Droit & Justice</strong>
+          <span>Analyses approfondies</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section-cats">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Domaines</span>
+        <h2 class="section-title">Domaines d'analyse</h2>
+      </div>
+      <div class="cats-grid">
+        <div class="cat-card" data-cat="constitutionnel">
+          <div class="cat-icon"><i class="fa-solid fa-landmark"></i></div>
+          <h3>Droit constitutionnel</h3>
+          <p>Institutions, libertés fondamentales et organisation de l'État.</p>
+          <a href="articles.html?cat=constitutionnel" class="cat-link">Explorer <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="cat-card" data-cat="penal">
+          <div class="cat-icon"><i class="fa-solid fa-gavel"></i></div>
+          <h3>Droit pénal</h3>
+          <p>Infractions, procédures et enjeux de la justice pénale.</p>
+          <a href="articles.html?cat=penal" class="cat-link">Explorer <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="cat-card" data-cat="international">
+          <div class="cat-icon"><i class="fa-solid fa-globe"></i></div>
+          <h3>Droit international</h3>
+          <p>Relations entre États, traités et organisations internationales.</p>
+          <a href="articles.html?cat=international" class="cat-link">Explorer <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="cat-card" data-cat="civil">
+          <div class="cat-icon"><i class="fa-solid fa-file-contract"></i></div>
+          <h3>Droit civil</h3>
+          <p>Contrats, obligations, famille et biens.</p>
+          <a href="articles.html?cat=civil" class="cat-link">Explorer <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="cat-card" data-cat="numerique">
+          <div class="cat-icon"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3>Droit du numérique</h3>
+          <p>Régulation d'internet, données personnelles et technologies.</p>
+          <a href="articles.html?cat=numerique" class="cat-link">Explorer <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="cat-card" data-cat="affaires">
+          <div class="cat-icon"><i class="fa-solid fa-building-columns"></i></div>
+          <h3>Droit des affaires</h3>
+          <p>Commerce, sociétés et régulation économique.</p>
+          <a href="articles.html?cat=affaires" class="cat-link">Explorer <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST ARTICLES -->
+  <section class="section-articles">
+    <div class="container">
+      <div class="section-header between">
+        <div>
+          <span class="section-label">Publications</span>
+          <h2 class="section-title">Derniers articles</h2>
+        </div>
+        <a href="articles.html" class="btn-ghost-sm">Tous les articles <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="articles-grid" id="homeArticles">
+        <div class="article-skeleton"></div>
+        <div class="article-skeleton"></div>
+        <div class="article-skeleton"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="section-quote">
+    <div class="container">
+      <blockquote class="main-quote">
+        <span class="quote-mark">"</span>
+        <p>Le droit est la plus puissante des écoles de l'imagination. Jamais poète n'a interprété la nature aussi librement qu'un juriste la réalité.</p>
+        <cite>— Jean Giraudoux</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ABOUT TEASER -->
+  <section class="section-about-teaser">
+    <div class="container">
+      <div class="about-teaser-grid">
+        <div class="about-teaser-photo">
+          <img src="image/photo1.jpeg" alt="Emmanuel Agnandote" />
+          <div class="about-photo-badge">
+            <img src="image/logo.jpeg" alt="LexVital" />
+          </div>
+        </div>
+        <div class="about-teaser-text">
+          <span class="section-label">L'auteur</span>
+          <h2 class="section-title">Emmanuel Agnandote</h2>
+          <p>Étudiant en droit, Emmanuel Agnandote est animé par une curiosité intellectuelle profonde pour les mécanismes du droit et leur impact sur la société. À travers LexVital, il partage ses analyses, ses réflexions et sa passion pour la justice.</p>
+          <div class="about-socials">
+            <a href="https://www.linkedin.com/in/emmanuel-agnandote-6a46282bb" target="_blank" class="social-btn linkedin">
+              <i class="fa-brands fa-linkedin-in"></i>
+              LinkedIn
+            </a>
+            <a href="https://wa.me/qr/ZPS2BZQT2ANXF1" target="_blank" class="social-btn whatsapp">
+              <i class="fa-brands fa-whatsapp"></i>
+              WhatsApp
+            </a>
+            <a href="https://www.facebook.com/share/1CXaWo8kKb/" target="_blank" class="social-btn facebook">
+              <i class="fa-brands fa-facebook-f"></i>
+              Facebook
+            </a>
+          </div>
+          <a href="about.html" class="btn-primary">En savoir plus</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section-newsletter">
+    <div class="container">
+      <div class="newsletter-box">
+        <div class="newsletter-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+        <h2>Restez informé</h2>
+        <p>Recevez les nouveaux articles directement dans votre boîte mail.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="votre@email.com" required id="nlEmail" />
+          <button type="submit">S'abonner</button>
+        </form>
+        <p class="nl-note" id="nlMsg"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="image/logo.jpeg" alt="LexVital" class="footer-logo" />
+          <p>LexVital est un espace de réflexion juridique dédié à la diffusion du savoir en droit.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <a href="index.html">Accueil</a>
+          <a href="articles.html">Articles</a>
+          <a href="about.html">À propos</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-links">
+          <h4>Réseaux sociaux</h4>
+          <a href="https://www.linkedin.com/in/emmanuel-agnandote-6a46282bb" target="_blank">
+            <i class="fa-brands fa-linkedin-in"></i> LinkedIn
+          </a>
+          <a href="https://wa.me/qr/ZPS2BZQT2ANXF1" target="_blank">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+          </a>
+          <a href="https://www.facebook.com/share/1CXaWo8kKb/" target="_blank">
+            <i class="fa-brands fa-facebook-f"></i> Facebook
+          </a>
+        </div>
+      
+      </div>
+      <div class="footer-divider-glow"></div>
+      <div class="footer-bottom">
+        <p>© <span x-text="new Date().getFullYear()"></span> LexVital · Emmanuel Agnandote · Tous droits réservés</p>
+        <p class="footer-credit">Conçu par <a href="https://isaac-myportfolio.yomservice.com/" target="_blank" rel="noopener" class="footer-credit-link">Isaac Yom</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="supabase-config.js"></script>
+  <script src="tracker.js"></script>
+  <script src="main.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

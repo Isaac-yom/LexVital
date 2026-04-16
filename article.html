@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr" x-data>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">Article — LexVital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/jpeg" href="image/logo.jpeg">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Figtree:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="main.css" />
+  <style>
+    .article-page-wrap { max-width: 780px; margin: 0 auto; padding: 120px 24px 96px; }
+    .article-back { font-family: var(--font-ui); font-size: 0.85rem; color: var(--text-3); display: inline-flex; align-items: center; gap: 6px; margin-bottom: 40px; transition: var(--transition); }
+    .article-back:hover { color: var(--gold); }
+    .article-page-cat { display: inline-flex; align-items: center; font-family: var(--font-ui); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); background: var(--gold-muted); padding: 5px 14px; border-radius: 20px; margin-bottom: 20px; }
+    .article-page-title { font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.2; margin-bottom: 16px; letter-spacing: -0.02em; }
+    .article-page-meta { display: flex; align-items: center; gap: 16px; margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .article-page-author { display: flex; align-items: center; gap: 10px; }
+    .author-avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px solid var(--border); }
+    .author-name { font-family: var(--font-ui); font-size: 0.88rem; font-weight: 600; color: var(--dark); }
+    .author-role { font-family: var(--font-ui); font-size: 0.78rem; color: var(--text-3); }
+    .meta-sep { width: 1px; height: 20px; background: var(--border); }
+    .meta-date, .meta-read { font-family: var(--font-ui); font-size: 0.82rem; color: var(--text-3); }
+    .article-cover { width: 100%; aspect-ratio: 16/7; object-fit: cover; border-radius: var(--radius-lg); margin-bottom: 40px; }
+    .article-body { font-family: var(--font-body); font-size: 1.06rem; line-height: 1.85; color: var(--text); }
+    .article-body h1, .article-body h2, .article-body h3 { font-family: var(--font-heading); margin: 2em 0 0.75em; color: var(--dark); }
+    .article-body h2 { font-size: 1.5rem; }
+    .article-body h3 { font-size: 1.2rem; }
+    .article-body p { margin-bottom: 1.4em; }
+    .article-body blockquote { border-left: 3px solid var(--gold); margin: 2em 0; padding: 16px 24px; background: var(--cream-dark); border-radius: 0 var(--radius) var(--radius) 0; font-style: italic; color: var(--text-2); }
+    .article-body code { background: var(--cream-dark); border: 1px solid var(--border); border-radius: 4px; padding: 2px 7px; font-size: 0.9em; color: var(--dark); }
+    .article-body pre { background: var(--dark); border-radius: var(--radius); padding: 20px; overflow-x: auto; margin: 2em 0; }
+    .article-body pre code { background: none; border: none; color: rgba(255,255,255,0.85); }
+    .article-body ul, .article-body ol { padding-left: 1.5em; margin-bottom: 1.4em; }
+    .article-body li { margin-bottom: 0.4em; }
+    .article-body strong { color: var(--dark); font-weight: 600; }
+    .article-body a { color: var(--gold); text-decoration: underline; text-decoration-thickness: 1px; }
+    .article-share { margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--border); }
+    .article-share h4 { font-family: var(--font-ui); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-3); margin-bottom: 16px; }
+    .share-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .share-btn { font-family: var(--font-ui); font-size: 0.83rem; font-weight: 500; padding: 9px 18px; border-radius: 8px; cursor: pointer; border: none; transition: var(--transition); display: inline-flex; align-items: center; gap: 7px; }
+    .not-found { text-align: center; padding: 120px 24px; }
+    .not-found h2 { color: var(--dark); margin-bottom: 12px; }
+    .not-found p { color: var(--text-3); margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="image/logo.jpeg" alt="LexVital" class="logo-img" />
+        <span class="logo-text">LexVital</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Accueil</a></li>
+        <li><a href="articles.html" class="nav-link active">Articles</a></li>
+        <li><a href="about.html" class="nav-link">À propos</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html" class="mob-link">Accueil</a>
+      <a href="articles.html" class="mob-link">Articles</a>
+      <a href="about.html" class="mob-link">À propos</a>
+      <a href="contact.html" class="mob-link">Contact</a>
+    </div>
+  </nav>
+
+  <div id="articleContent">
+    <div class="article-page-wrap">
+      <div style="text-align:center; padding:60px 0; color:var(--text-3);">
+        <i class="fa-solid fa-circle-notch fa-spin" style="font-size:2rem; margin-bottom:12px; display:block;"></i>
+        <p style="font-family: var(--font-ui);">Chargement de l'article...</p>
+      </div>
+    </div>
+   </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="image/logo.jpeg" alt="LexVital" class="footer-logo" />
+          <p>LexVital — Analyses juridiques par Emmanuel Agnandote.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <a href="index.html">Accueil</a>
+          <a href="articles.html">Articles</a>
+          <a href="about.html">À propos</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-links">
+          <h4>Réseaux</h4>
+          <a href="https://www.linkedin.com/in/emmanuel-agnandote-6a46282bb" target="_blank"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+          <a href="https://wa.me/qr/ZPS2BZQT2ANXF1" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          <a href="https://www.facebook.com/share/1CXaWo8kKb/" target="_blank"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
+        </div>
+        
+      </div>
+      <div class="footer-divider-glow"></div>
+      <div class="footer-bottom">
+        <p>© <span x-text="new Date().getFullYear()"></span> LexVital · Emmanuel Agnandote · Tous droits réservés</p>
+        <p class="footer-credit">Conçu par <a href="https://isaac-myportfolio.yomservice.com/" target="_blank" rel="noopener" class="footer-credit-link">Isaac Yom</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="supabase-config.js"></script>
+  <script src="tracker.js"></script>
+  <script src="main.js"></script>
+  <script>
+    const slug = new URLSearchParams(window.location.search).get('slug');
+
+    async function loadArticle() {
+      const container = document.getElementById('articleContent');
+      if (!slug) { showNotFound(container); return; }
+
+      const { data: art, error } = await window.db
+        .from('articles').select('*').eq('slug', slug).eq('published', true).single();
+
+      if (error || !art) { showNotFound(container); return; }
+
+      document.title = art.title + ' — LexVital';
+      document.getElementById('pageTitle').textContent = art.title + ' — LexVital';
+      await window.db.from('articles').update({ views: (art.views || 0) + 1 }).eq('id', art.id);
+
+      const readT = window.LV.readTime(art.content);
+      const dateF = window.LV.formatDate(art.created_at);
+      const bodyHtml = marked.parse(art.content || '');
+
+      container.innerHTML = `
+        <div class="article-page-wrap">
+          <a href="articles.html" class="article-back"><i class="fa-solid fa-arrow-left"></i> Retour aux articles</a>
+          <span class="article-page-cat">${art.category || 'Général'}</span>
+          <h1 class="article-page-title">${art.title}</h1>
+          <div class="article-page-meta">
+            <div class="article-page-author">
+              <img src="image/photo.jpeg" alt="Emmanuel Agnandote" class="author-avatar" />
+              <div>
+                <div class="author-name">Emmanuel Agnandote</div>
+                <div class="author-role">Étudiant en droit</div>
+              </div>
+            </div>
+            <div class="meta-sep"></div>
+            <span class="meta-date"><i class="fa-regular fa-calendar"></i> ${dateF}</span>
+            <div class="meta-sep"></div>
+            <span class="meta-read"><i class="fa-regular fa-clock"></i> ${readT}</span>
+          </div>
+          ${art.cover_url ? `<img src="${art.cover_url}" alt="${art.title}" class="article-cover" />` : ''}
+          <div class="article-body">${bodyHtml}</div>
+          <div class="article-share">
+            <h4>Partager cet article</h4>
+            <div class="share-btns">
+              <button class="share-btn" style="background:#E8F0FE; color:#1A73E8;" onclick="shareArticle('linkedin')">
+                <i class="fa-brands fa-linkedin-in"></i> LinkedIn
+              </button>
+              <button class="share-btn" style="background:#E5F8EC; color:#25D366;" onclick="shareArticle('whatsapp')">
+                <i class="fa-brands fa-whatsapp"></i> WhatsApp
+              </button>
+              <button class="share-btn" style="background:#F0F4FF; color:#1877F2;" onclick="shareArticle('facebook')">
+                <i class="fa-brands fa-facebook-f"></i> Facebook
+              </button>
+              <button class="share-btn" style="background:var(--cream-dark); color:var(--text-2);" onclick="copyLink()">
+                <i class="fa-solid fa-link"></i> Copier le lien
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function showNotFound(container) {
+      container.innerHTML = `
+        <div class="not-found">
+          <h2>Article introuvable</h2>
+          <p>Cet article n'existe pas ou a été supprimé.</p>
+          <a href="articles.html" class="btn-primary">Voir tous les articles</a>
+        </div>
+      `;
+    }
+
+    function shareArticle(platform) {
+      const url = encodeURIComponent(window.location.href);
+      const title = encodeURIComponent(document.title);
+      const urls = {
+        linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
+        whatsapp: `https://wa.me/?text=${title}%20${url}`,
+        facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`
+      };
+      window.open(urls[platform], '_blank');
+    }
+
+    function copyLink() {
+      navigator.clipboard.writeText(window.location.href);
+      window.LV.showToast('Lien copié !', 'success');
+    }
+
+    loadArticle();
+  </script>
+</body>
+</html>

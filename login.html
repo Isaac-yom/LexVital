@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion Admin — LexVital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Supabase DOIT être chargé AVANT supabase-config.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="main.css">
+  <style>
+    body { min-height:100vh; display:flex; align-items:center; justify-content:center; background:#1C1A12; padding:24px; }
+    .wrap { width:100%; max-width:440px; }
+
+    .logo-block { text-align:center; margin-bottom:32px; }
+    .logo-block img { height:64px; width:64px; object-fit:contain; margin:0 auto 10px; border-radius:14px; }
+    .logo-block h1 { font-family:'Poppins',sans-serif; font-size:1.45rem; font-weight:700; color:#fff; }
+    .logo-block p  { font-family:'DM Sans',sans-serif; font-size:0.82rem; color:rgba(255,255,255,0.35); margin-top:3px; }
+
+    .tabs { display:flex; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:3px; gap:3px; margin-bottom:20px; }
+    .tab-btn { flex:1; padding:9px; border:none; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:0.87rem; font-weight:500; cursor:pointer; transition:all .2s; background:transparent; color:rgba(255,255,255,0.4); }
+    .tab-btn.active { background:#B8922A; color:#fff; }
+
+    .card { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:32px; }
+
+    .panel { display:none; }
+    .panel.active { display:block; }
+
+    .field { display:flex; flex-direction:column; gap:5px; margin-bottom:16px; }
+    .field label { font-family:'DM Sans',sans-serif; font-size:0.75rem; font-weight:600; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:.06em; display:flex; align-items:center; gap:6px; }
+    .field input { font-family:'DM Sans',sans-serif; font-size:0.92rem; padding:12px 14px; background:rgba(255,255,255,0.06); border:1.5px solid rgba(255,255,255,0.1); border-radius:9px; color:#fff; outline:none; transition:border-color .2s; width:100%; }
+    .field input:focus { border-color:#B8922A; }
+    .field input::placeholder { color:rgba(255,255,255,0.2); }
+
+    .pwd-bars { display:flex; gap:3px; height:3px; margin-top:5px; }
+    .pwd-bar { flex:1; border-radius:3px; background:rgba(255,255,255,0.08); transition:background .25s; }
+    .bar-weak { background:#E74C3C; }
+    .bar-medium { background:#F39C12; }
+    .bar-strong { background:#2ECC71; }
+    .pwd-hint { font-family:'DM Sans',sans-serif; font-size:0.73rem; color:rgba(255,255,255,0.3); margin-top:3px; }
+
+    .submit-btn { width:100%; padding:13px; background:#B8922A; color:#fff; font-family:'DM Sans',sans-serif; font-weight:600; font-size:0.93rem; border:none; border-radius:10px; cursor:pointer; transition:all .2s; margin-top:6px; display:flex; align-items:center; justify-content:center; gap:8px; }
+    .submit-btn:hover:not(:disabled) { background:#D4A843; transform:translateY(-1px); }
+    .submit-btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+
+    .alert { display:none; border-radius:8px; padding:11px 13px; font-family:'DM Sans',sans-serif; font-size:0.83rem; margin-bottom:14px; align-items:center; gap:8px; }
+    .alert.show { display:flex; }
+    .alert-err { background:rgba(231,76,60,.14); border:1px solid rgba(231,76,60,.3); color:#E74C3C; }
+    .alert-ok  { background:rgba(46,204,113,.12); border:1px solid rgba(46,204,113,.28); color:#2ECC71; }
+    .alert-info{ background:rgba(52,152,219,.12); border:1px solid rgba(52,152,219,.25); color:#5DADE2; margin-bottom:16px; }
+
+    .back { display:flex; align-items:center; justify-content:center; gap:6px; margin-top:20px; font-family:'DM Sans',sans-serif; font-size:0.82rem; color:rgba(255,255,255,0.25); transition:color .2s; }
+    .back:hover { color:rgba(255,255,255,.5); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo-block">
+    <img src="image/logo.jpeg" alt="LexVital">
+    <h1>LexVital Admin</h1>
+    <p>Espace d'administration</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="btnLogin" onclick="showTab('login')">
+      <i class="fa-solid fa-right-to-bracket"></i> Connexion
+    </button>
+    <button class="tab-btn" id="btnRegister" onclick="showTab('register')">
+      <i class="fa-solid fa-user-plus"></i> Créer un compte
+    </button>
+  </div>
+
+  <div class="card">
+
+    <!-- ===== PANEL LOGIN ===== -->
+    <div class="panel active" id="panelLogin">
+      <div class="alert alert-err" id="loginErr">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="loginErrMsg">Email ou mot de passe incorrect.</span>
+      </div>
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="field">
+          <label><i class="fa-regular fa-envelope"></i> Email</label>
+          <input type="email" id="loginEmail" placeholder="votre@email.com" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label><i class="fa-solid fa-lock"></i> Mot de passe</label>
+          <input type="password" id="loginPwd" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="submit-btn" id="loginBtn">
+          <i class="fa-solid fa-right-to-bracket"></i> Se connecter
+        </button>
+      </form>
+    </div>
+
+    <!-- ===== PANEL REGISTER ===== -->
+    <div class="panel" id="panelRegister">
+      <div class="alert alert-info show">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>Réservé au propriétaire. Créez un seul compte admin.</span>
+      </div>
+      <div class="alert alert-err" id="regErr">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <span id="regErrMsg">Erreur.</span>
+      </div>
+      <div class="alert alert-ok" id="regOk">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>Compte créé ! Vérifiez votre email, puis connectez-vous.</span>
+      </div>
+      <form id="regForm" onsubmit="handleRegister(event)">
+        <div class="field">
+          <label><i class="fa-regular fa-envelope"></i> Email</label>
+          <input type="email" id="regEmail" placeholder="votre@email.com" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label><i class="fa-solid fa-lock"></i> Mot de passe</label>
+          <input type="password" id="regPwd" placeholder="Minimum 8 caractères" required minlength="8" autocomplete="new-password" oninput="checkPwd(this.value)">
+          <div class="pwd-bars">
+            <div class="pwd-bar" id="b1"></div>
+            <div class="pwd-bar" id="b2"></div>
+            <div class="pwd-bar" id="b3"></div>
+            <div class="pwd-bar" id="b4"></div>
+          </div>
+          <p class="pwd-hint" id="pwdHint">Entrez un mot de passe</p>
+        </div>
+        <div class="field">
+          <label><i class="fa-solid fa-lock"></i> Confirmer</label>
+          <input type="password" id="regPwdConfirm" placeholder="Répétez le mot de passe" required autocomplete="new-password">
+        </div>
+        <button type="submit" class="submit-btn" id="regBtn">
+          <i class="fa-solid fa-user-plus"></i> Créer mon compte
+        </button>
+      </form>
+    </div>
+
+  </div><!-- /card -->
+  <a href="index.html" class="back"><i class="fa-solid fa-arrow-left"></i> Retour au site</a>
+</div>
+
+<script src="supabase-config.js"></script>
+<script>
+// ---- REDIRECT SI DÉJÀ CONNECTÉ ----
+(async () => {
+  try {
+    const { data: { session } } = await window.db.auth.getSession();
+    if (session) window.location.replace('dashboard.html');
+  } catch(e) { /* clé invalide — on reste sur la page */ }
+})();
+
+// ---- SWITCHER ----
+function showTab(t) {
+  document.getElementById('panelLogin').classList.toggle('active', t === 'login');
+  document.getElementById('panelRegister').classList.toggle('active', t === 'register');
+  document.getElementById('btnLogin').classList.toggle('active', t === 'login');
+  document.getElementById('btnRegister').classList.toggle('active', t === 'register');
+}
+
+// ---- CONNEXION ----
+async function handleLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim();
+  const pwd   = document.getElementById('loginPwd').value;
+  const btn   = document.getElementById('loginBtn');
+  const errEl = document.getElementById('loginErr');
+
+  errEl.classList.remove('show');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Connexion...';
+
+  try {
+    const { data, error } = await window.db.auth.signInWithPassword({ email, password: pwd });
+    if (error) throw error;
+    btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Connecté !';
+    setTimeout(() => window.location.replace('dashboard.html'), 600);
+  } catch(err) {
+    document.getElementById('loginErrMsg').textContent =
+      err.message === 'Invalid login credentials'
+        ? 'Email ou mot de passe incorrect.'
+        : ('Erreur : ' + err.message);
+    errEl.classList.add('show');
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Se connecter';
+  }
+}
+
+// ---- INDICATEUR MOT DE PASSE ----
+function checkPwd(v) {
+  const bars = ['b1','b2','b3','b4'].map(id => document.getElementById(id));
+  bars.forEach(b => b.className = 'pwd-bar');
+  const hint = document.getElementById('pwdHint');
+  if (!v) { hint.textContent = 'Entrez un mot de passe'; return; }
+  let s = 0;
+  if (v.length >= 8)  s++;
+  if (v.length >= 12) s++;
+  if (/[A-Z]/.test(v) && /[a-z]/.test(v)) s++;
+  if (/[0-9]/.test(v) || /[^A-Za-z0-9]/.test(v)) s++;
+  const cls   = ['bar-weak','bar-weak','bar-medium','bar-strong'];
+  const texts = ['Trop court','Faible','Moyen','Fort 💪'];
+  for (let i = 0; i < s; i++) bars[i].classList.add(cls[s - 1]);
+  hint.textContent = 'Force : ' + texts[s - 1];
+}
+
+// ---- CRÉATION COMPTE ----
+async function handleRegister(e) {
+  e.preventDefault();
+  const email   = document.getElementById('regEmail').value.trim();
+  const pwd     = document.getElementById('regPwd').value;
+  const confirm = document.getElementById('regPwdConfirm').value;
+  const btn     = document.getElementById('regBtn');
+  const errEl   = document.getElementById('regErr');
+  const okEl    = document.getElementById('regOk');
+
+  errEl.classList.remove('show');
+  okEl.classList.remove('show');
+
+  if (pwd !== confirm) {
+    document.getElementById('regErrMsg').textContent = 'Les mots de passe ne correspondent pas.';
+    errEl.classList.add('show');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Création...';
+
+  try {
+    const { data, error } = await window.db.auth.signUp({ email, password: pwd });
+    if (error) throw error;
+    okEl.classList.add('show');
+    document.getElementById('regForm').reset();
+    ['b1','b2','b3','b4'].forEach(id => document.getElementById(id).className = 'pwd-bar');
+    document.getElementById('pwdHint').textContent = 'Entrez un mot de passe';
+    setTimeout(() => showTab('login'), 3000);
+  } catch(err) {
+    document.getElementById('regErrMsg').textContent =
+      err.message.includes('already registered')
+        ? 'Cet email est déjà utilisé. Connectez-vous.'
+        : ('Erreur : ' + err.message);
+    errEl.classList.add('show');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-user-plus"></i> Créer mon compte';
+  }
+}
+</script>
+</body>
+</html>

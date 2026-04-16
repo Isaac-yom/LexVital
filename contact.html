@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr" x-data>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — LexVital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Figtree:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="main.css" />
+  <style>
+    .contact-page { padding: 120px 0 96px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 32px; }
+    .contact-info h1 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
+    .contact-info p { color: var(--text-2); line-height: 1.8; }
+    .contact-channels { display: flex; flex-direction: column; gap: 14px; }
+    .contact-channel { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); transition: var(--transition); text-decoration: none; }
+    .contact-channel:hover { border-color: var(--gold); transform: translateX(4px); box-shadow: var(--shadow-sm); }
+    .ch-icon { width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .ch-info strong { display: block; font-family: var(--font-heading); font-size: 0.9rem; font-weight: 600; color: var(--dark); }
+    .ch-info span { font-family: var(--font-ui); font-size: 0.78rem; color: var(--text-3); }
+    .contact-form-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 40px; box-shadow: var(--shadow); }
+    .contact-form-card h2 { font-size: 1.3rem; margin-bottom: 24px; color: var(--dark); }
+    .form-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+    .form-field label { font-family: var(--font-ui); font-size: 0.8rem; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.07em; }
+    .form-field input, .form-field textarea, .form-field select { font-family: var(--font-body); font-size: 0.92rem; padding: 12px 14px; background: var(--cream); border: 1.5px solid var(--border); border-radius: 9px; color: var(--dark); outline: none; transition: var(--transition); resize: vertical; }
+    .form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: var(--gold); background: var(--white); }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: var(--text-3); }
+    .contact-form-card button[type="submit"] { width: 100%; margin-top: 8px; }
+    .form-success { display: none; text-align: center; padding: 32px; }
+    .form-success .fs-icon { font-size: 3rem; color: var(--success); margin-bottom: 12px; }
+    .form-success h3 { margin-bottom: 8px; color: var(--dark); }
+    .form-success p { font-size: 0.9rem; color: var(--text-2); }
+    @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; gap: 48px; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="image/logo.jpeg" alt="LexVital" class="logo-img" />
+        <span class="logo-text">LexVital</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Accueil</a></li>
+        <li><a href="articles.html" class="nav-link">Articles</a></li>
+        <li><a href="about.html" class="nav-link">À propos</a></li>
+        <li><a href="contact.html" class="nav-link active">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html" class="mob-link">Accueil</a>
+      <a href="articles.html" class="mob-link">Articles</a>
+      <a href="about.html" class="mob-link">À propos</a>
+      <a href="contact.html" class="mob-link">Contact</a>
+    </div>
+  </nav>
+
+  <section class="contact-page">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div>
+            <span class="section-label">Contact</span>
+            <h1>Envoyez un message</h1>
+          </div>
+          <p>Vous avez une question, une proposition de collaboration, ou simplement envie de discuter de droit ? N'hésitez pas à prendre contact.</p>
+          <div class="contact-channels">
+            <a href="https://www.linkedin.com/in/emmanuel-agnandote-6a46282bb" target="_blank" class="contact-channel">
+              <div class="ch-icon" style="background:#EBF3FB; color:#0077B5;"><i class="fa-brands fa-linkedin-in"></i></div>
+              <div class="ch-info">
+                <strong>LinkedIn</strong>
+                <span>Emmanuel Agnandote</span>
+              </div>
+            </a>
+            <a href="https://wa.me/qr/ZPS2BZQT2ANXF1" target="_blank" class="contact-channel">
+              <div class="ch-icon" style="background:#EAFAF0; color:#25D366;"><i class="fa-brands fa-whatsapp"></i></div>
+              <div class="ch-info">
+                <strong>WhatsApp</strong>
+                <span>Discussion directe</span>
+              </div>
+            </a>
+            <a href="https://www.facebook.com/share/1CXaWo8kKb/" target="_blank" class="contact-channel">
+              <div class="ch-icon" style="background:#EBF0FA; color:#1877F2;"><i class="fa-brands fa-facebook-f"></i></div>
+              <div class="ch-info">
+                <strong>Facebook</strong>
+                <span>Page LexVital</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <h2>Envoyer un message</h2>
+          <form id="contactForm">
+            <div class="form-field">
+              <label>Votre nom</label>
+              <input type="text" placeholder="Jean Dupont" required />
+            </div>
+            <div class="form-field">
+              <label>Email</label>
+              <input type="email" placeholder="jean@exemple.com" required />
+            </div>
+            <div class="form-field">
+              <label>Sujet</label>
+              <select>
+                <option value="">Choisir un sujet</option>
+                <option>Question juridique</option>
+                <option>Collaboration / Partenariat</option>
+                <option>Retour sur un article</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Message</label>
+              <textarea rows="5" placeholder="Votre message..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary">
+              <i class="fa-solid fa-paper-plane"></i> Envoyer le message
+            </button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <div class="fs-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h3>Message envoyé !</h3>
+            <p>Merci pour votre message. Emmanuel vous répondra dans les meilleurs délais.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="image/logo.jpeg" alt="LexVital" class="footer-logo" />
+          <p>LexVital — Analyses juridiques par Emmanuel Agnandote.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <a href="index.html">Accueil</a>
+          <a href="articles.html">Articles</a>
+          <a href="about.html">À propos</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-links">
+          <h4>Réseaux</h4>
+          <a href="https://www.linkedin.com/in/emmanuel-agnandote-6a46282bb" target="_blank"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+          <a href="https://wa.me/qr/ZPS2BZQT2ANXF1" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          <a href="https://www.facebook.com/share/1CXaWo8kKb/" target="_blank"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
+        </div>
+        
+      </div>
+      <div class="footer-divider-glow"></div>
+      <div class="footer-bottom">
+        <p>© <span x-text="new Date().getFullYear()"></span> LexVital · Emmanuel Agnandote · Tous droits réservés</p>
+        <p class="footer-credit">Conçu par <a href="https://isaac-myportfolio.yomservice.com/" target="_blank" rel="noopener" class="footer-credit-link">Isaac Yom</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="supabase-config.js"></script>
+  <script src="tracker.js"></script>
+  <script src="main.js"></script>
+  <script>
+    document.getElementById('contactForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Envoi...';
+      await new Promise(r => setTimeout(r, 1000));
+      e.target.style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr" x-data>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>À propos — LexVital · Emmanuel Agnandote</title>
+  <link rel="icon" type="image/jpeg" href="image/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Figtree:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="main.css" />
+  <style>
+    .about-hero { padding: 120px 0 80px; }
+    .about-hero-grid { display: grid; grid-template-columns: 400px 1fr; gap: 80px; align-items: center; }
+    .about-hero-photo { position: relative; }
+    .about-hero-photo img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); }
+    .about-deco-ring { position: absolute; inset: -16px; border-radius: calc(var(--radius-xl) + 16px); border: 1.5px dashed rgba(184,146,42,0.3); z-index: -1; }
+    .about-badge-wrap { position: absolute; bottom: 24px; right: -24px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 10px; }
+    .about-badge-wrap .badge-fa { font-size: 1.4rem; color: var(--gold); }
+    .about-badge-info strong { display: block; font-family: var(--font-heading); font-size: 0.85rem; font-weight: 600; color: var(--dark); }
+    .about-badge-info span { font-family: var(--font-ui); font-size: 0.75rem; color: var(--text-3); }
+    .about-hero-text { display: flex; flex-direction: column; gap: 20px; }
+    .about-hero-text h1 { font-size: clamp(2rem, 4vw, 3rem); }
+    .about-hero-text p { font-size: 1rem; line-height: 1.8; color: var(--text-2); }
+    .about-socials-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .about-values { padding: 80px 0; background: var(--dark-2); }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .value-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-lg); padding: 32px 28px; }
+    .value-card .val-icon { font-size: 1.6rem; color: var(--gold-light); margin-bottom: 16px; }
+    .value-card h3 { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: rgba(255,255,255,0.85); margin-bottom: 8px; }
+    .value-card p { font-size: 0.88rem; color: rgba(255,255,255,0.45); line-height: 1.65; }
+    .about-values .section-title { color: rgba(255,255,255,0.85); }
+    .about-values .section-label { color: var(--gold); }
+    .about-contact-cta { padding: 96px 0; text-align: center; }
+    .about-contact-cta h2 { margin-bottom: 12px; }
+    .about-contact-cta p { color: var(--text-2); margin-bottom: 32px; }
+    .cta-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    @media (max-width: 900px) { .about-hero-grid { grid-template-columns: 1fr; gap: 40px; } .about-hero-photo { max-width: 360px; margin: 0 auto; } .values-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 580px) { .values-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="image/logo.jpeg" alt="LexVital" class="logo-img" />
+        <span class="logo-text">LexVital</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Accueil</a></li>
+        <li><a href="articles.html" class="nav-link">Articles</a></li>
+        <li><a href="about.html" class="nav-link active">À propos</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html" class="mob-link">Accueil</a>
+      <a href="articles.html" class="mob-link">Articles</a>
+      <a href="about.html" class="mob-link">À propos</a>
+      <a href="contact.html" class="mob-link">Contact</a>
+    </div>
+  </nav>
+
+  <section class="about-hero">
+    <div class="container">
+      <div class="about-hero-grid">
+        <div class="about-hero-photo">
+          <img src="image/photo.jpeg" alt="Emmanuel Agnandote" />
+          <div class="about-deco-ring"></div>
+          <div class="about-badge-wrap">
+            <i class="fa-solid fa-scale-balanced badge-fa"></i>
+            <div class="about-badge-info">
+              <strong>Étudiant en droit</strong>
+              <span>Cotonou, Bénin</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-hero-text">
+          <span class="section-label">L'auteur</span>
+          <h1>Emmanuel Agnandote</h1>
+          <p>Passionné par les mécanismes du droit et leur impact profond sur les sociétés, Emmanuel Agnandote est un étudiant en droit animé d'une curiosité intellectuelle sans bornes pour la justice, les libertés fondamentales et la construction de l'État de droit en Afrique.</p>
+          <p>À travers <strong>LexVital</strong>, il partage ses analyses, ses décryptages et ses réflexions sur le droit contemporain — avec rigueur, clarté et une perspective résolument africaine.</p>
+          <p>Son ambition : démocratiser l'accès au savoir juridique, rendre le droit compréhensible pour tous, et contribuer à la formation d'une culture juridique solide dans son pays et au-delà.</p>
+          <div class="about-socials-row">
+            <a href="https://www.linkedin.com/in/emmanuel-agnandote-6a46282bb" target="_blank" class="social-btn linkedin">
+              <i class="fa-brands fa-linkedin-in"></i> LinkedIn
+            </a>
+            <a href="https://wa.me/qr/ZPS2BZQT2ANXF1" target="_blank" class="social-btn whatsapp">
+              <i class="fa-brands fa-whatsapp"></i> WhatsApp
+            </a>
+            <a href="https://www.facebook.com/share/1CXaWo8kKb/" target="_blank" class="social-btn facebook">
+              <i class="fa-brands fa-facebook-f"></i> Facebook
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-values">
+    <div class="container">
+      <span class="section-label">Valeurs</span>
+      <h2 class="section-title">Ce qui guide LexVital</h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="val-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+          <h3>Rigueur analytique</h3>
+          <p>Chaque article est le fruit d'une réflexion approfondie, sourcée et argumentée selon les standards académiques du droit.</p>
+        </div>
+        <div class="value-card">
+          <div class="val-icon"><i class="fa-solid fa-globe-africa"></i></div>
+          <h3>Perspective africaine</h3>
+          <p>Le droit africain mérite une attention particulière. LexVital défend une lecture ancrée dans les réalités du continent.</p>
+        </div>
+        <div class="value-card">
+          <div class="val-icon"><i class="fa-solid fa-dove"></i></div>
+          <h3>Justice & Équité</h3>
+          <p>Au cœur de toute analyse : la conviction que le droit doit servir la justice et protéger les droits fondamentaux de tous.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-contact-cta">
+    <div class="container">
+      <span class="section-label">Collaboration</span>
+      <h2 class="section-title">Vous souhaitez échanger ?</h2>
+      <p>Que ce soit pour une collaboration, un débat juridique ou simplement pour discuter du droit, Emmanuel est disponible.</p>
+      <div class="cta-buttons">
+        <a href="contact.html" class="btn-primary"><i class="fa-solid fa-paper-plane"></i> Me contacter</a>
+        <a href="articles.html" class="btn-ghost"><i class="fa-solid fa-book-open"></i> Lire les articles</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="image/logo.jpeg" alt="LexVital" class="footer-logo" />
+          <p>LexVital — Analyses juridiques par Emmanuel Agnandote.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <a href="index.html">Accueil</a>
+          <a href="articles.html">Articles</a>
+          <a href="about.html">À propos</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-links">
+          <h4>Réseaux</h4>
+          <a href="https://www.linkedin.com/in/emmanuel-agnandote-6a46282bb" target="_blank"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+          <a href="https://wa.me/qr/ZPS2BZQT2ANXF1" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          <a href="https://www.facebook.com/share/1CXaWo8kKb/" target="_blank"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
+        </div>
+        
+      </div>
+      <div class="footer-divider-glow"></div>
+      <div class="footer-bottom">
+        <p>© <span x-text="new Date().getFullYear()"></span> LexVital · Emmanuel Agnandote · Tous droits réservés</p>
+        <p class="footer-credit">Conçu  par <a href="https://isaac-myportfolio.yomservice.com/" target="_blank" rel="noopener" class="footer-credit-link">Isaac Yom</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="supabase-config.js"></script>
+  <script src="tracker.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

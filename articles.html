@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr" x-data>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Articles — LexVital</title>
+  <link rel="icon" type="image/jpeg" href="image/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Figtree:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="main.css" />
+  <style>
+    .articles-hero { padding: 140px 0 60px; text-align: center; }
+    .articles-hero h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 12px; }
+    .articles-hero p { color: var(--text-2); max-width: 520px; margin: 0 auto; }
+    .filters-bar { padding: 0 0 48px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      font-family: var(--font-ui); font-size: 0.83rem; font-weight: 500;
+      padding: 8px 18px; border-radius: 20px; border: 1.5px solid var(--border);
+      background: var(--white); color: var(--text-2); cursor: pointer; transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active { background: var(--gold); color: white; border-color: var(--gold); }
+    .articles-section { padding-bottom: 96px; }
+    .articles-main-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .no-articles { grid-column: span 3; text-align: center; padding: 80px 0; color: var(--text-3); }
+    .no-articles .na-icon { font-size: 2.5rem; margin-bottom: 12px; }
+    .no-articles p { font-family: var(--font-ui); }
+    @media (max-width: 900px) { .articles-main-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .articles-main-grid { grid-template-columns: 1fr; } .no-articles { grid-column: span 1; } }
+  </style>
+</head>
+<body>
+  <nav class="nav" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="image/logo.jpeg" alt="LexVital" class="logo-img" />
+        <span class="logo-text">LexVital</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Accueil</a></li>
+        <li><a href="articles.html" class="nav-link active">Articles</a></li>
+        <li><a href="about.html" class="nav-link">À propos</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html" class="mob-link">Accueil</a>
+      <a href="articles.html" class="mob-link">Articles</a>
+      <a href="about.html" class="mob-link">À propos</a>
+      <a href="contact.html" class="mob-link">Contact</a>
+    </div>
+  </nav>
+
+  <div class="articles-hero">
+    <div class="container">
+      <span class="section-label">Toutes les publications</span>
+      <h1>Articles juridiques</h1>
+      <p>Décryptages, analyses et réflexions sur le droit par Emmanuel Agnandote.</p>
+    </div>
+  </div>
+
+  <div class="filters-bar">
+    <button class="filter-btn active" data-cat="all">Tous</button>
+    <button class="filter-btn" data-cat="constitutionnel">Constitutionnel</button>
+    <button class="filter-btn" data-cat="penal">Pénal</button>
+    <button class="filter-btn" data-cat="international">International</button>
+    <button class="filter-btn" data-cat="civil">Civil</button>
+    <button class="filter-btn" data-cat="numerique">Numérique</button>
+    <button class="filter-btn" data-cat="affaires">Affaires</button>
+  </div>
+
+  <section class="articles-section">
+    <div class="container">
+      <div class="articles-main-grid" id="articlesGrid">
+        <div class="article-skeleton"></div>
+        <div class="article-skeleton"></div>
+        <div class="article-skeleton"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="image/logo.jpeg" alt="LexVital" class="footer-logo" />
+          <p>LexVital — Analyses juridiques par Emmanuel Agnandote.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <a href="index.html">Accueil</a>
+          <a href="articles.html">Articles</a>
+          <a href="about.html">À propos</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-links">
+          <h4>Réseaux</h4>
+          <a href="https://www.linkedin.com/in/emmanuel-agnandote-6a46282bb" target="_blank"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+          <a href="https://wa.me/qr/ZPS2BZQT2ANXF1" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          <a href="https://www.facebook.com/share/1CXaWo8kKb/" target="_blank"><i class="fa-brands fa-facebook-f"></i> Facebook</a>
+        </div>
+       
+      </div>
+      <div class="footer-divider-glow"></div>
+      <div class="footer-bottom">
+        <p>© <span x-text="new Date().getFullYear()"></span> LexVital · Emmanuel Agnandote · Tous droits réservés</p>
+        <p class="footer-credit">Conçu avec passion par <a href="https://isaac-myportfolio.yomservice.com/" target="_blank" rel="noopener" class="footer-credit-link">Isaac Yom</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="supabase-config.js"></script>
+  <script src="tracker.js"></script>
+  <script src="main.js"></script>
+  <script>
+    let allArticles = [];
+    let currentCat = 'all';
+
+    async function loadAllArticles() {
+      const { data, error } = await window.db
+        .from('articles').select('*').eq('published', true)
+        .order('created_at', { ascending: false });
+      allArticles = data || [];
+      renderArticles();
+    }
+
+    function renderArticles() {
+      const grid = document.getElementById('articlesGrid');
+      const filtered = currentCat === 'all' ? allArticles : allArticles.filter(a => a.category === currentCat);
+      grid.innerHTML = '';
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="no-articles"><div class="na-icon"><i class="fa-regular fa-folder-open" style="font-size:2rem;color:var(--text-3)"></i></div><p>Aucun article dans cette catégorie pour l'instant.</p></div>`;
+        return;
+      }
+      filtered.forEach(a => grid.appendChild(window.LV.buildArticleCard(a)));
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCat = btn.dataset.cat;
+        renderArticles();
+      });
+    });
+
+    const urlCat = new URLSearchParams(window.location.search).get('cat');
+    if (urlCat) {
+      currentCat = urlCat;
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === urlCat);
+      });
+    }
+
+    loadAllArticles();
+  </script>
+</body>
+</html>

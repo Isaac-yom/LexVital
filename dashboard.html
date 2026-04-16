@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — LexVital Admin</title>
+  <link rel="icon" type="image/jpeg" href="image/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Figtree:wght@300;400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body class="dash-body">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <img src="image/logo.jpeg" alt="LexVital">
+    <div>
+      <span class="sidebar-brand">LexVital</span>
+      <span class="sidebar-role">Admin</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <button class="snav-item active" data-tab="overview">
+      <i class="fa-solid fa-chart-line snav-icon"></i> Vue d'ensemble
+    </button>
+    <button class="snav-item" data-tab="articles">
+      <i class="fa-solid fa-newspaper snav-icon"></i> Articles
+    </button>
+    <button class="snav-item" data-tab="new-article">
+      <i class="fa-solid fa-pen-to-square snav-icon"></i> Nouvel article
+    </button>
+    <button class="snav-item" data-tab="visitors">
+      <i class="fa-solid fa-users snav-icon"></i> Visiteurs
+    </button>
+    <button class="snav-item" data-tab="newsletter">
+      <i class="fa-solid fa-envelope snav-icon"></i> Newsletter
+    </button>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="index.html" class="snav-item" target="_blank">
+      <i class="fa-solid fa-arrow-up-right-from-square snav-icon"></i> Voir le site
+    </a>
+    <button class="snav-item snav-logout" id="logoutBtn">
+      <i class="fa-solid fa-right-from-bracket snav-icon"></i> Se déconnecter
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="dash-main">
+
+  <!-- TOPBAR -->
+  <header class="dash-topbar">
+    <button class="sidebar-toggle" id="sidebarToggle">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="topbar-right">
+      <span class="topbar-greeting" id="topbarGreeting">Bonjour, Emmanuel</span>
+      <div class="topbar-avatar">EA</div>
+    </div>
+  </header>
+
+  <!-- ===== OVERVIEW ===== -->
+  <section class="tab-content active" id="tab-overview">
+    <div class="dash-section-title">
+      <h2>Vue d'ensemble</h2>
+      <p>Statistiques globales de votre site</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-eye"></i></div>
+        <div class="stat-body">
+          <span class="stat-value" id="statTotalVisits">—</span>
+          <span class="stat-label">Visites totales</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-calendar-day"></i></div>
+        <div class="stat-body">
+          <span class="stat-value" id="statTodayVisits">—</span>
+          <span class="stat-label">Visites aujourd'hui</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-file-lines"></i></div>
+        <div class="stat-body">
+          <span class="stat-value" id="statArticles">—</span>
+          <span class="stat-label">Articles publiés</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-at"></i></div>
+        <div class="stat-body">
+          <span class="stat-value" id="statSubscribers">—</span>
+          <span class="stat-label">Abonnés newsletter</span>
+        </div>
+      </div>
+    </div>
+    <div class="dash-card mt-32">
+      <div class="dash-card-head">
+        <h3><i class="fa-solid fa-chart-bar" style="color:#B8922A;margin-right:8px"></i>Visites — 7 derniers jours</h3>
+      </div>
+      <div class="visits-chart" id="visitsChart"></div>
+    </div>
+    <div class="dash-card mt-24">
+      <div class="dash-card-head">
+        <h3><i class="fa-solid fa-ranking-star" style="color:#B8922A;margin-right:8px"></i>Pages les plus visitées</h3>
+      </div>
+      <div class="top-pages-list" id="topPagesList"><div class="list-loading">Chargement...</div></div>
+    </div>
+  </section>
+
+  <!-- ===== ARTICLES ===== -->
+  <section class="tab-content" id="tab-articles">
+    <div class="dash-section-title flex-between">
+      <div><h2>Articles</h2><p>Gérez vos publications</p></div>
+      <button class="btn-primary" onclick="switchTab('new-article')">
+        <i class="fa-solid fa-plus"></i> Nouvel article
+      </button>
+    </div>
+    <div class="dash-card">
+      <div class="articles-table-wrap" id="articlesTableWrap">
+        <div class="list-loading">Chargement...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NOUVEL ARTICLE ===== -->
+  <section class="tab-content" id="tab-new-article">
+    <div class="dash-section-title">
+      <h2 id="articleFormTitle">Nouvel article</h2>
+      <p>Rédigez et publiez vos analyses juridiques</p>
+    </div>
+    <div class="article-editor-wrap">
+      <div class="dash-card">
+        <form id="articleForm">
+          <input type="hidden" id="editArticleId">
+
+          <div class="form-group-dash">
+            <label><i class="fa-solid fa-heading"></i> Titre *</label>
+            <input type="text" id="artTitle" placeholder="Ex: La réforme du droit contractuel..." required>
+          </div>
+
+          <div class="form-row two-cols">
+            <div class="form-group-dash">
+              <label><i class="fa-solid fa-tag"></i> Catégorie</label>
+              <select id="artCategory">
+                <option value="general">Général</option>
+                <option value="constitutionnel">Droit constitutionnel</option>
+                <option value="penal">Droit pénal</option>
+                <option value="international">Droit international</option>
+                <option value="civil">Droit civil</option>
+                <option value="numerique">Droit du numérique</option>
+                <option value="affaires">Droit des affaires</option>
+              </select>
+            </div>
+            <div class="form-group-dash">
+              <label><i class="fa-solid fa-image"></i> Image de couverture (URL)</label>
+              <input type="url" id="artCover" placeholder="https://...">
+            </div>
+          </div>
+
+          <div class="form-group-dash">
+            <label><i class="fa-solid fa-align-left"></i> Résumé</label>
+            <textarea id="artExcerpt" rows="2" placeholder="Courte description..."></textarea>
+          </div>
+
+          <div class="form-group-dash">
+            <label><i class="fa-solid fa-pen-nib"></i> Contenu (Markdown)</label>
+            <div class="editor-tabs">
+              <button type="button" class="editor-tab active" id="editTabBtn">
+                <i class="fa-solid fa-pen"></i> Écrire
+              </button>
+              <button type="button" class="editor-tab" id="previewTabBtn">
+                <i class="fa-solid fa-eye"></i> Aperçu
+              </button>
+            </div>
+            <textarea id="artContent" rows="18" placeholder="# Mon article&#10;&#10;Commencez à écrire..."></textarea>
+            <div id="artPreview" class="article-preview" style="display:none"></div>
+          </div>
+
+          <div class="form-actions">
+            <label class="toggle-label">
+              <input type="checkbox" id="artPublished">
+              <span class="toggle-track"></span>
+              <i class="fa-solid fa-globe"></i> Publier immédiatement
+            </label>
+            <div class="form-btns">
+              <button type="button" class="btn-ghost" id="clearFormBtn">
+                <i class="fa-solid fa-xmark"></i> Annuler
+              </button>
+              <button type="submit" class="btn-primary" id="saveArticleBtn">
+                <i class="fa-solid fa-floppy-disk"></i> Enregistrer
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VISITEURS ===== -->
+  <section class="tab-content" id="tab-visitors">
+    <div class="dash-section-title">
+      <h2>Statistiques visiteurs</h2>
+      <p>Trafic détaillé de votre site</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-calendar-week"></i></div>
+        <div class="stat-body"><span class="stat-value" id="v7days">—</span><span class="stat-label">7 derniers jours</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-calendar-days"></i></div>
+        <div class="stat-body"><span class="stat-value" id="v30days">—</span><span class="stat-label">30 derniers jours</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-infinity"></i></div>
+        <div class="stat-body"><span class="stat-value" id="vAllTime">—</span><span class="stat-label">Toutes les visites</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-chart-simple"></i></div>
+        <div class="stat-body"><span class="stat-value" id="vAvgDay">—</span><span class="stat-label">Moyenne / jour (30j)</span></div>
+      </div>
+    </div>
+    <div class="dash-card mt-32">
+      <div class="dash-card-head">
+        <h3><i class="fa-solid fa-chart-area" style="color:#B8922A;margin-right:8px"></i>30 derniers jours</h3>
+      </div>
+      <div class="visits-chart" id="visitsChart30"></div>
+    </div>
+    <div class="dash-card mt-24">
+      <div class="dash-card-head">
+        <h3><i class="fa-solid fa-share-nodes" style="color:#B8922A;margin-right:8px"></i>Sources de trafic</h3>
+      </div>
+      <div class="top-pages-list" id="referrersList"><div class="list-loading">Chargement...</div></div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="tab-content" id="tab-newsletter">
+    <div class="dash-section-title flex-between">
+      <div><h2>Newsletter</h2><p>Liste des abonnés</p></div>
+      <button class="btn-ghost" id="exportNlBtn">
+        <i class="fa-solid fa-file-csv"></i> Exporter CSV
+      </button>
+    </div>
+    <div class="dash-card">
+      <div id="subscribersList"><div class="list-loading">Chargement...</div></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL SUPPRESSION -->
+<div class="modal-overlay" id="deleteModal" style="display:none">
+  <div class="modal-box">
+    <i class="fa-solid fa-triangle-exclamation" style="font-size:2.5rem;color:#E74C3C;display:block;text-align:center;margin-bottom:16px"></i>
+    <h3>Supprimer l'article ?</h3>
+    <p>Cette action est irréversible.</p>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="cancelDelete"><i class="fa-solid fa-xmark"></i> Annuler</button>
+      <button class="btn-danger" id="confirmDelete"><i class="fa-solid fa-trash"></i> Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<script src="supabase-config.js"></script>
+<script src="main.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
