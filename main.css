@@ -188,6 +188,7 @@ img { max-width: 100%; display: block; }
 .article-card-meta { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); }
 .article-card-date { font-family: var(--font-ui); font-size: 0.8rem; color: var(--text-3); }
 .article-card-read { font-family: var(--font-ui); font-size: 0.8rem; color: var(--gold); font-weight: 500; }
+.article-card-btn { font-family: var(--font-ui);  font-size: 0.8rem; color: var(--gold); margin-top: 3rem;}
 
 /* ---- SKELETON ---- */
 .article-skeleton {

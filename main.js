@@ -20,7 +20,6 @@ window.addEventListener('scroll', () => {
     btn.classList.toggle('is-open', open);
   });
 
-  // clic sur un lien → ferme
   menu.querySelectorAll('a').forEach(a =>
     a.addEventListener('click', () => {
       menu.classList.remove('open');
@@ -28,7 +27,6 @@ window.addEventListener('scroll', () => {
     })
   );
 
-  // clic dehors → ferme
   document.addEventListener('click', (e) => {
     if (!menu.contains(e.target) && !btn.contains(e.target)) {
       menu.classList.remove('open');
@@ -71,8 +69,11 @@ const catIcons = {
 };
 
 // ---- BUILD ARTICLE CARD ----
+// Chaque card contient un bouton "Lire l'article" bien visible
 function buildArticleCard(article) {
   const icon = catIcons[article.category] || 'fa-book-open';
+  const url  = `article.html?slug=${article.slug}`;
+
   const card = document.createElement('article');
   card.className = 'article-card';
   card.innerHTML = `
@@ -84,12 +85,19 @@ function buildArticleCard(article) {
       <span class="article-cat-tag">${article.category || 'Général'}</span>
       <h3 class="article-card-title">${article.title}</h3>
       ${article.excerpt ? `<p class="article-card-excerpt">${article.excerpt}</p>` : ''}
-      <div class="article-card-meta">
-        <span class="article-card-date"><i class="fa-regular fa-calendar"></i> ${formatDate(article.created_at)}</span>
-        <span class="article-card-read"><i class="fa-regular fa-clock"></i> ${readTime(article.content)}</span>
+      <div class="article-card-footer">
+        <div class="article-card-meta">
+          <span class="article-card-date"><i class="fa-regular fa-calendar"></i> ${formatDate(article.created_at)}</span>
+          <span class="article-card-read"><i class="fa-regular fa-clock"></i> ${readTime(article.content)}</span>
+        </div>
+        <a href="${url}" class="article-card-btn" onclick="event.stopPropagation()">
+          Lire l'article <i class="fa-solid fa-arrow-right"></i>
+        </a>
       </div>
     </div>`;
-  card.addEventListener('click', () => { window.location.href = `article.html?slug=${article.slug}`; });
+
+  // clic sur la card elle-même aussi
+  card.addEventListener('click', () => { window.location.href = url; });
   return card;
 }
 
